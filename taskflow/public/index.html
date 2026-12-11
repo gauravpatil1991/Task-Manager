@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow – Kanban Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">✓</span> TaskFlow</div>
+  <div class="actions">
+    <button id="theme" class="ghost" title="Toggle theme">🌓</button>
+    <button id="add" class="primary">+ New task</button>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="stats"></section>
+
+  <section class="filters">
+    <input id="search" type="search" placeholder="Search tasks…">
+    <select id="fprio">
+      <option value="">All priorities</option><option value="high">High</option>
+      <option value="medium">Medium</option><option value="low">Low</option>
+    </select>
+  </section>
+
+  <section class="board">
+    <div class="col" data-status="todo"><h2>📝 To do <span class="count" id="c-todo">0</span></h2><div class="list" id="l-todo"></div></div>
+    <div class="col" data-status="doing"><h2>🚧 In progress <span class="count" id="c-doing">0</span></h2><div class="list" id="l-doing"></div></div>
+    <div class="col" data-status="done"><h2>✅ Done <span class="count" id="c-done">0</span></h2><div class="list" id="l-done"></div></div>
+  </section>
+</main>
+
+<dialog id="modal">
+  <form id="form" method="dialog">
+    <h3 id="mtitle">New task</h3>
+    <label>Title<input name="title" required maxlength="100"></label>
+    <label>Description<textarea name="description" rows="3" maxlength="500"></textarea></label>
+    <div class="two">
+      <label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+      <label>Due date<input type="date" name="due_date"></label>
+    </div>
+    <p id="err" class="err"></p>
+    <div class="row"><button type="button" class="ghost" id="cancel">Cancel</button><button class="primary" type="submit">Save</button></div>
+  </form>
+</dialog>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
